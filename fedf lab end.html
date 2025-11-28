@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Live Search – Student List</h3>
+
+<input type="text" id="search" placeholder="Search by name or roll..." onkeyup="filterStudents()">
+
+<ul id="studentList">
+  <li>Aisha - 101</li>
+  <li>Rohit - 102</li>
+  <li>Meera - 103</li>
+  <li>Vikram - 104</li>
+  <li>Sana - 105</li>
+  <li>Dev - 106</li>
+  <li>Neha - 107</li>
+</ul>
+
+<script>
+function filterStudents() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let items = document.querySelectorAll("#studentList li");
+
+  items.forEach(li => {
+    let text = li.textContent.toLowerCase();
+    li.style.display = text.includes(input) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
